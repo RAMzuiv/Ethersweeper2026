@@ -41,7 +41,7 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .screen.boss .t3 { opacity: 0.725; }   /* Mikk Dec 18: the boss card's "click to start" alpha is the mean of the title's 0.45 and 1 */
 .screen .t4 { position: absolute; left: 50%; top: 47%; transform: translateX(-50%); font-size: min(48px, 10.8vw); line-height: 1.05; white-space: nowrap; }   /* level card flavor line: 80% of the title's size, the title's colour, one line; in the spot "click to start" has on the title (Mikk: swap lines 2 and 3) */
 .screen .t2 { position: absolute; left: 0; right: 0; top: 58%; transform: translateY(-50%); font-size: 36px; line-height: 1.25; white-space: pre-line; }
-#boot { position: fixed; inset: 0; z-index: 20; }   /* Mikk Dec 18: the page opens on a copy of his title screen; the game's own title takes over, unchanged, once it starts */
+#boot { position: fixed; inset: 0; z-index: 20; }   /* Mikk Dec 18: the page opens on a copy of his title screen, without "click to start" until a tap really starts the game; the game's own title then takes over */
 #boot.hidden { display: none; }
 #boot .msg { display: none; }
 #boot.error { display: grid; place-items: center; background: var(--bg); padding: 24px; text-align: center; }
@@ -59,7 +59,7 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<div id="boot"><div class="screen"><div class="t1">Ethersweeper</div><div class="t3">click to start</div></div><div class="msg" id="bootMsg"></div></div>
+<div id="boot"><div class="screen"><div class="t1">Ethersweeper</div></div><div class="msg" id="bootMsg"></div></div>
 <script>window.MINE_TRACKS = ["QuietSong","decidemp3-14575","GameoverAlpha","success-1-6297","ivan_luzan-next-level","voice_mission_completed","voice_objective_achieved","voice_congratulations","voice_you_win","voice_wrong","minesweeperAlphaSong2","EthersweeperAlphaSong4c","MinesweeperAlphaSong4","AggruAggruTemp"];</script>
 <script>
 // Audio for the game: your music tracks (embedded .m4a/.wav files) plus synthesised sound effects.
